@@ -8,12 +8,16 @@ export default function App() {
   const [form, setForm] = useState(empty);
   const [editing, setEditing] = useState(false);
   const [filter, setFilter] = useState("");
+  const [categories, setCategories] = useState([]);
 
-  const load = async () => {
-    const url = filter ? `${API}?category=${encodeURIComponent(filter)}` : API;
-    const res = await fetch(url);
-    setProducts(await res.json());
-  };
+const load = async () => {
+  const url = filter ? `${API}?category=${encodeURIComponent(filter)}` : API;
+  const res = await fetch(url);
+  setProducts(await res.json());
+
+  const all = await (await fetch(API)).json();
+  setCategories([...new Set(all.map((p) => p.category))]);
+};
 
   useEffect(() => {
     load();
@@ -60,9 +64,14 @@ export default function App() {
       </form>
 
       <p>
-        Filter by category:{" "}
-        <input placeholder="Category" value={filter} onChange={(e) => setFilter(e.target.value)} />
-      </p>
+      Filter by category:{" "}
+      <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+      <option value="">All</option>
+      {categories.map((c) => (
+      <option key={c} value={c}>{c}</option>
+    ))}
+  </select>
+</p>
 
       <div style={{ overflowX: "auto" }}>
         <table border="1" cellPadding="6" style={{ width: "100%", borderCollapse: "collapse" }}>
