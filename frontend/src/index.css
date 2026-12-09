@@ -1,0 +1,442 @@
+:root {
+  --bg: #f1f4f3;
+  --surface: #ffffff;
+  --ink: #17211f;
+  --muted: #5a6a66;
+  --line: #dbe3e0;
+  --accent: #0e6b5a;
+  --accent-dark: #0a5446;
+  --accent-soft: #e3f1ed;
+  --low: #b3321f;
+  --low-soft: #fcebe7;
+  --radius: 10px;
+  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Page layout ---------- */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- Form ---------- */
+
+.form-panel {
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.form-title {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.field-input {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid #c3cfcb;
+  border-radius: 8px;
+}
+
+.field-input:disabled {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.field-input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  flex: 1;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-quiet:hover {
+  background: var(--bg);
+}
+
+.btn-small {
+  padding: 5px 11px;
+  font-size: 0.875rem;
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--low);
+}
+
+.btn-danger:hover {
+  background: var(--low-soft);
+  border-color: var(--low);
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 18px 20px;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  margin: 2px 0 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-value-large {
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+
+.stat-value-low {
+  color: var(--low);
+}
+
+.stat-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar-label {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.toolbar-select {
+  min-width: 180px;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid #c3cfcb;
+  border-radius: 8px;
+}
+
+/* ---------- Table ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 11px 20px;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f8faf9;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.table .actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .actions .btn + .btn {
+  margin-left: 6px;
+}
+
+.row-low {
+  background: var(--low-soft);
+}
+
+.row-low td {
+  border-bottom-color: #f2d3cc;
+}
+
+.product-name {
+  font-weight: 600;
+}
+
+.tag-low {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--low);
+  background: #fff;
+  border: 1px solid var(--low);
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.qty-number {
+  min-width: 2.5ch;
+  font-weight: 600;
+  text-align: right;
+}
+
+.gauge {
+  display: inline-block;
+  width: 64px;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.row-low .gauge {
+  background: #f2d3cc;
+}
+
+.row-low .gauge-fill {
+  background: var(--low);
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Tablet and phone ---------- */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 20px 14px 40px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary .stat:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .summary .stat:nth-child(2) {
+    border-left: none;
+  }
+
+  .toolbar {
+    padding: 12px 14px;
+  }
+
+  /* Each product becomes its own small card */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .table td,
+  .table tbody tr:last-child td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border: none;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .table td.actions::before {
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
